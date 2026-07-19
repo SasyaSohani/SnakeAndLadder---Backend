@@ -20,7 +20,7 @@ describe("BoardService", () => {
 
     test("throws when board is null", () => {
 
-        expect(() => boardService.validateBoard(null))
+        expect(() => boardService.validateBoard(null as never))
             .toThrow("Board not found!");
 
     });
@@ -29,6 +29,7 @@ describe("BoardService", () => {
 
         expect(() =>
             boardService.validateBoard({
+                size: 100,
                 snakes: [],
                 ladders: []
             })

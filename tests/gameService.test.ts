@@ -1,20 +1,28 @@
 import gameService from "../services/gameService.js";
+import type { IPlayer } from "../types/player.js";
+import type { IBoard } from "../types/board.js";
+import type { IGameSessionDocument } from "../types/gameSession.js";
 
 describe("GameService", () => {
 
     test("snake moves player down", () => {
 
-        const player: any = {
-            position: 14
+        const player: IPlayer = {
+            playerId: "1",
+            playerName: "Alice",
+            position: 14,
+            playerStatus: "PLAYING"
         };
 
-        const board: any = {
+        const board: IBoard = {
+            size: 100,
             snakes: [
                 {
                     head: 14,
                     tail: 7
                 }
-            ]
+            ],
+            ladders: []
         };
 
         gameService.checkSnake(player, board);
@@ -25,11 +33,16 @@ describe("GameService", () => {
 
     test("ladder moves player up", () => {
 
-        const player: any = {
-            position: 4
+        const player: IPlayer = {
+            playerId: "1",
+            playerName: "Alice",
+            position: 4,
+            playerStatus: "PLAYING"
         };
 
-        const board: any = {
+        const board: IBoard = {
+            size: 100,
+            snakes: [],
             ladders: [
                 {
                     start: 4,
@@ -46,17 +59,38 @@ describe("GameService", () => {
 
     test("winner detected", () => {
 
-        const player: any = {
+        const player: IPlayer = {
+            playerId: "1",
+            playerName: "Alice",
             position: 100,
-            playerStatus: "PLAYING",
-            playerId: "1"
+            playerStatus: "PLAYING"
         };
 
-        const session: any = {};
+        const session: IGameSessionDocument = {
+            adminId: "admin1",
+            status: "RUNNING",
+            players: [player],
+            board: {
+                size: 100,
+                snakes: [],
+                ladders: []
+            },
+            currentTurn: 0,
+            moveHistory: [],
+            winner: null,
+            maxPlayers: 5,
+
+            
+
+        };
 
         expect(
             gameService.checkWinner(player, session)
         ).toBe(true);
+
+        expect(session.status).toBe("COMPLETED");
+        expect(session.winner).toBe("1");
+        expect(player.playerStatus).toBe("COMPLETED");
 
     });
 

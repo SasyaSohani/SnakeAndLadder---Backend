@@ -54,11 +54,7 @@
     },
 );
 
-import type {
-    HydratedDocument,
-    Model
-} from "mongoose";
-
+import type { Model } from "mongoose";
 import type { IGameSession } from "../types/gameSession.js";
 
 type GameSessionModel = Model<IGameSession>;
@@ -72,6 +68,3 @@ const GameSession = mongoose.model<
 );
 
 export default GameSession;
-
-export type GameSessionDocument =
-    HydratedDocument<IGameSession>;

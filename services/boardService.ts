@@ -1,11 +1,12 @@
 import {generateBoard} from "../utils/boardGenerator.js";
+import type { IBoard } from "../types/board.js";
 
 class BoardService {
-    generateBoard(): any{
+    generateBoard(): IBoard {
         return generateBoard();
     }
 
-    validateBoard(board: any): boolean{
+    validateBoard(board: IBoard): boolean{
         if(!board) {
             throw new Error ("Board not found!");
         }

@@ -1,17 +1,24 @@
 import gameSession from "../models/gameSession.js";
 import boardService from "./boardService.js";
+import type { IGameSessionDocument } from "../types/gameSession.js";
+import type { IPlayer } from "../types/player.js";
 
 class SessionService {
     async createSession (adminId: string, maxPlayers: number = 5){
+        try{
               return await gameSession.create({
               adminId,
               maxPlayers,
         });
+      }catch (error) {
+        throw error;
+      }
     }
     
-    async joinSession (sessionId: string, player: any){
-        const session = await gameSession.findById(sessionId);
-
+    async joinSession (sessionId: string, player: IPlayer){
+        try{
+        const session = await gameSession.findById(sessionId) as IGameSessionDocument | null;
+        
         if(!session){
             throw new Error("Session not found!");
         }
@@ -25,17 +32,21 @@ class SessionService {
         await session.save();
 
         return session;
+      }catch (error){
+        throw error;
+      }
     }
 
     async approvePlayer (sessionId: string, playerId: string) {
-        const session = await gameSession.findById(sessionId);
-
+        try{
+        const session = await gameSession.findById(sessionId) as IGameSessionDocument | null;
+        
         if(!session){
             throw new Error("Session not found");
         }
 
         const player = session.players.find(
-            (player: any) => player.playerId === playerId
+            player => player.playerId === playerId
         );
 
         if (!player){
@@ -47,10 +58,14 @@ class SessionService {
         await session.save();
 
         return session;
+      }catch(error){
+        throw error;
+      }
     }
 
     async startSession (sessionId: string) {
-        const session = await gameSession.findById(sessionId);
+        try{
+        const session = await gameSession.findById(sessionId) as IGameSessionDocument | null;
 
         if(!session){
             throw new Error ("Session not found");
@@ -67,6 +82,9 @@ class SessionService {
         await session.save();
 
         return session;
+      } catch(error){
+        throw error;
+      }
     }
 }
 

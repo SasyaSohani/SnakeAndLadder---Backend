@@ -6,7 +6,7 @@
   "scripts": {   
     "start": "node dist/server.js",
     "build": "tsc",
-    "dev": "ts-node src/server.ts",
+    "dev": "node --loader ts-node/esm src/server.ts",
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js"
  },
   "keywords": [],
