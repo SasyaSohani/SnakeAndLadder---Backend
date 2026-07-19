@@ -1,9 +1,14 @@
 import gameSession from "../models/gameSession.js";
+import type { IGameSessionDocument } from "../types/gameSession.js";
 import rollDice from "../utils/dice.js";
+import type {IPlayer} from "../types/player.js";
+import type {IBoard} from "../types/board.js";
+import type { ISnake, ILadder } from "../types/board.js";;
 
 class GameService {
     async rollDice(sessionId: string){
-        const session = await gameSession.findById(sessionId);
+    try{
+        const session = await gameSession.findById(sessionId) as IGameSessionDocument | null;
         if(!session){
             throw new Error("Session not found!");
         }
@@ -34,12 +39,18 @@ class GameService {
             winner: session.winner,
             currentTurn : session.currentTurn
         };
+       } catch(error){
+            throw error;
+       }
     }
 
-    movePlayer(session: any, diceValue: number){
+    movePlayer(
+        session: IGameSessionDocument,
+        diceValue: number
+    ): IPlayer {
 
 
-        const player = session.players[session.currentTurn];
+        const player = session.players[session.currentTurn]!;
 
         const oldPosition = player.position;
 
@@ -61,10 +72,13 @@ class GameService {
         return player;
     }
 
-    checkSnake(player: any, board: any): number {
+    checkSnake(
+        player: IPlayer,
+        board: IBoard
+    ): number {
 
         const snake = board.snakes.find(
-            (snake: any) => snake.head === player.position
+            (snake: ISnake) => snake.head === player.position
         );
 
         if(snake){
@@ -74,10 +88,13 @@ class GameService {
         return player.position;
     }
 
-    checkLadder(player: any, board: any): number {
+    checkLadder(
+        player: IPlayer,
+        board: IBoard
+    ): number {
 
         const ladder = board.ladders.find(
-            (ladder: any)  => ladder.start === player.position
+            (ladder: ILadder)  => ladder.start === player.position
         );
 
         if(ladder){
@@ -87,7 +104,10 @@ class GameService {
         return player.position;
     }
 
-    checkWinner(player: any, session: any): boolean {
+    checkWinner(
+        player: IPlayer,
+        session: IGameSessionDocument
+    ): boolean {
 
         if(player.position === 100){
 
@@ -100,19 +120,25 @@ class GameService {
         return false;
     }
 
-    nextTurn(session: any): void {
+    nextTurn(session: IGameSessionDocument): void {
 
         session.currentTurn = (session.currentTurn + 1) % session.players.length
     }
 
-    async getGameState (sessionId: string) {
-        const session = await gameSession.findById(sessionId);
+    async getGameState (
+        sessionId: string
+    ): Promise<IGameSessionDocument> {
+        try{
+        const session = await gameSession.findById(sessionId) as IGameSessionDocument | null;
 
         if(!session){
             throw new Error("Session not found!");
         }
 
         return session;
+    }catch (error) {
+        throw error;
+    }
     }
 }
 

@@ -7,6 +7,7 @@ export interface IMoveHistory {
     diceValue: number;
     from: number;
     to: number;
+    //timestamp: Date;
 }
 
 export interface IGameSession {
@@ -28,4 +29,8 @@ export interface IGameSession {
     winner: string | null;
 
     maxPlayers: number;
+}
+
+export interface IGameSessionDocument extends IGameSession {
+    save(): Promise<IGameSessionDocument>;
 }
